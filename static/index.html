@@ -8,11 +8,13 @@
     <h1>ASCII Art Generator</h1>
 
     <form action="/ascii-art" method="POST">
-        <textarea name="text" rows="10" cols="60"></textarea><br><br>
+        <textarea name="text" rows="10" cols="60">{{.Input}}</textarea><br><br>
         <button type="submit">Just Do It</button>
     </form>
 
-    <!-- Output will appear here -->
-    {{.Result}}
+    {{if .Output}}
+    <h2>Result</h2>
+    <pre>{{.Output}}</pre>
+    {{end}}
 </body>
 </html>
