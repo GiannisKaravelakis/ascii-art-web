@@ -6,7 +6,9 @@ import (
 
 func TransformChar(argument string, asciiMap map[rune][]string) string {
 	var outputText strings.Builder
-	argumentSlpit := strings.Split(argument, "\\n")
+	argument = strings.ReplaceAll(argument, "\r\n", "\n")
+
+	argumentSlpit := strings.Split(argument, "\n")
 	for _, argument := range argumentSlpit {
 		if len(argument) != 0 {
 			for i := range 8 {
