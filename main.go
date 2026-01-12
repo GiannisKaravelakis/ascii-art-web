@@ -34,4 +34,12 @@ func handleASCII(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// add code to call the ascii transformation
+	text := r.FormValue("text")
+	flag := "standard"
+
+	ascii := ToASCII(text, flag)
+
+	tmpl.Execute(w, PageData{
+		Result: "<pre>" + ascii + "</pre>",
+	})
 }
