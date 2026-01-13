@@ -8,6 +8,16 @@
     <h1>ASCII Art Generator</h1>
 
     <form action="/ascii-art" method="POST">
+        
+        <label for="style">Style:</label>
+        <select name="style" id="style">
+            <option value="standard">Standard</option>
+            <option value="shadow">Shadow</option>
+            <option value="thinkertoy">Thinkertoy</option>
+        </select>
+        
+        <br><br>
+
         <textarea name="text" rows="10" cols="60">{{.Input}}</textarea><br><br>
         <button type="submit">Just Do It</button>
     </form>

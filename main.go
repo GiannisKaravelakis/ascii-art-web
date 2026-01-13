@@ -10,6 +10,7 @@ import (
 type PageData struct {
 	Input  string
 	Output string
+	Style  string
 }
 
 var tmpl = template.Must(template.ParseFiles("static/index.html"))
@@ -37,13 +38,14 @@ func handleASCII(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// add code to call the ascii transformation
+	style := r.FormValue("style")
 	input := r.FormValue("text")
-	flag := "standard"
 
-	output := ascii.ToASCII(input, flag)
+	output := ascii.ToASCII(input, style)
 
 	tmpl.Execute(w, PageData{
 		Input:  input,
 		Output: output,
+		Style:  style,
 	})
 }
