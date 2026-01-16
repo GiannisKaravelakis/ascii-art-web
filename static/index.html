@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="color-scheme" content="dark">
     <title>ASCII Art</title>
 </head>
 <body>
@@ -21,6 +22,11 @@
         <textarea name="text" rows="10" cols="60">{{.Input}}</textarea><br><br>
         <button type="submit">Just Do It</button>
     </form>
+
+    {{if .Error}}
+    <br>
+    <div class="error">{{.Error}}</div>
+    {{end}}
 
     {{if .Output}}
     <h2>Result</h2>

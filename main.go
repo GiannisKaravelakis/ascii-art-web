@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"html/template"
 	"net/http"
 
@@ -11,6 +12,7 @@ type PageData struct {
 	Input  string
 	Output string
 	Style  string
+	Error  string
 }
 
 var tmpl = template.Must(template.ParseFiles("static/index.html"))
@@ -37,9 +39,17 @@ func handleASCII(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// add code to call the ascii transformation
 	style := r.FormValue("style")
 	input := r.FormValue("text")
+
+	if err := validateInput(input); err != nil {
+		tmpl.Execute(w, PageData{
+			Input: input,
+			Style: style,
+			Error: err.Error(),
+		})
+		return
+	}
 
 	output := ascii.ToASCII(input, style)
 
@@ -48,4 +58,16 @@ func handleASCII(w http.ResponseWriter, r *http.Request) {
 		Output: output,
 		Style:  style,
 	})
+}
+
+func validateInput(s string) error {
+	for _, ch := range s {
+		if ch == '\r' || ch == '\n' {
+			continue
+		}
+		if ch < ' ' || ch > '~' {
+			return fmt.Errorf("Invalid character: %q", ch)
+		}
+	}
+	return nil
 }
