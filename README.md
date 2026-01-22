@@ -4,7 +4,7 @@
 Web application that converts plain text into ASCII art using selectable fonts: `standard`, `shadow`, and `thinkertoy`. Serves a simple HTML form to submit text and a style, and returns rendered ASCII-art.
 
 ## Authors
-- Project owner (workspace author)
+- Athanasios Tampouras, Giannis Marios Karavelakis, Dimitris Galanis
 
 ## Requirements
 - Go 1.18+ installed
@@ -64,14 +64,6 @@ Validation:
 - `internal/transform/` — font loading and transform logic (`dictionary.go`, `transform.go`)
 - `static/index.html` — web form/template
 - `data/` — ASCII font files
-
-## Notes & Known issues
-- Non-printable or out-of-range runes cause validation failure.
-- If a font file is missing or malformed the server will log an error and exit.
-- Font parsing assumes a specific layout (8 lines per character, separator lines).
-
-## Contributing
-Open an issue or submit a PR for bug fixes and improvements.
 
 ## License
 Licensed under the MIT License. See the [`LICENSE`](LICENSE) file for details.
