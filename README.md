@@ -74,4 +74,4 @@ Validation:
 Open an issue or submit a PR for bug fixes and improvements.
 
 ## License
-Specify a license if desired (none included by default).
+Licensed under the MIT License. See the [`LICENSE`](LICENSE) file for details.
