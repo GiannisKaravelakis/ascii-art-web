@@ -4,7 +4,7 @@
 Web application that converts plain text into ASCII art using selectable fonts: `standard`, `shadow`, and `thinkertoy`. Serves a simple HTML form to submit text and a style, and returns rendered ASCII-art.
 
 ## Authors
-- Athanasios Tampouras, Giannis Marios Karavelakis, Dimitris Galanis
+- Athanasios Tampouras, Giannis Marios Karavelakis
 
 ## Requirements
 - Go 1.18+ installed
